@@ -6,7 +6,7 @@ export interface SocialLinkItem {
 
 export const SITE_IMAGES = {
   heroWorkspace: '/src/assets/images/hero_wordpress_seo_1798063878745.jpg',
-  aboutPortrait: '/src/assets/images/about_jahed_portrait_1798063880554.jpg',
+  aboutPortrait: '/src/assets/images/jahedarvenn.jpg',
   projectPlumbing: '/src/assets/images/web_project_plumbing_1798063880897.jpg',
   projectHeating: '/src/assets/images/web_project_heating_1798063880363.jpg',
   projectBusiness: '/src/assets/images/web_project_business_1798063881763.jpg',
