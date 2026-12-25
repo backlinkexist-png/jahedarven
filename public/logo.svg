@@ -1,0 +1,8 @@
+<svg width="204" height="44" viewBox="0 0 204 44" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Jahed Arven">
+  <rect x="2" y="2" width="40" height="40" rx="10" fill="#052A44"/>
+  <path d="M17.2 13.5V25.1C17.2 28.05 15.3 30 12.7 30C11.5 30 10.55 29.6 9.9 29" stroke="#17C3C9" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M21.4 29.5L27.4 14.1C27.65 13.45 28.55 13.45 28.8 14.1L34.6 29.5" stroke="#17C3C9" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M24.2 24.8H31.8" stroke="#17C3C9" stroke-width="2.9" stroke-linecap="round"/>
+  <text x="52" y="29" font-family="Manrope, Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.5" fill="#052A44">Jahed</text>
+  <text x="120" y="29" font-family="Manrope, Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.5" fill="#17C3C9">Arven</text>
+</svg>

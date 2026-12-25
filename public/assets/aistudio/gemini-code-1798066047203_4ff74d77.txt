@@ -1,0 +1,37 @@
+# Jahed Arven — Extended AI Reference
+
+## Positioning
+Jahed Arven is an independent WordPress Developer and Technical SEO Consultant based around Brighton & Hove and Sussex, working locally and remotely across the UK. Content is written in UK English with a focus on crawlability, Core Web Vitals, clear information architecture, and enquiry conversion.
+
+## Canonical Route Map
+- /
+- /about
+- /services
+- /services/wordpress-development
+- /services/web-design
+- /services/seo-services
+- /services/technical-seo
+- /services/local-seo
+- /services/wordpress-speed-optimisation
+- /services/website-redesign
+- /services/website-maintenance
+- /industry/plumbing-heating
+- /industry/plumbing-heating/plumber-seo
+- /industry/plumbing-heating/plumber-website-design
+- /industry/plumbing-heating/heating-engineer-seo
+- /industry/plumbing-heating/gas-engineer-website-design
+- /locations
+- /locations/brighton-and-hove
+- /locations/sussex
+- /portfolio
+- /portfolio/case-studies
+- /portfolio/case-studies/[slug]
+- /blog
+- /blog/[slug]
+- /free-seo-audit
+- /contact
+
+## Policy & Accuracy Guardrails
+- No fabricated case studies or unverified percentage claims.
+- Internal links and citations must match canonical routes.
+- GBP optimisation depends on Google eligibility and genuine business location verification.

@@ -1,0 +1,60 @@
+# Jahed Arven — Extended AI Reference
+
+## Positioning
+Jahed Arven is an independent WordPress Developer and Technical SEO Consultant based around Brighton & Hove and Sussex, working locally and remotely across the UK. Content is written in UK English with a focus on crawlability, Core Web Vitals, clear information architecture, and enquiry conversion.
+
+## Experience & Trust Facts
+- Name: Jahed Arven
+- Role: Independent WordPress Developer & Technical SEO Consultant
+- SEO Specialist since: 2022
+- WordPress & Web Developer since: 2023
+- Client projects completed: 150+
+- Delivery model: 1-to-1 direct specialist (zero agency handoffs, no long lock-in contracts)
+- Contact email: jaheddetails@gmail.com
+- Primary website: https://jahedarven.vercel.app
+- Specialist trade focus: Plumbing, Heating & Gas Safe Engineering businesses
+
+## Canonical Route Map
+- /
+- /about
+- /services
+- /services/wordpress-development
+- /services/web-design
+- /services/seo-services
+- /services/technical-seo
+- /services/local-seo
+- /services/wordpress-speed-optimisation
+- /services/website-redesign
+- /services/website-maintenance
+- /industry/plumbing-heating
+- /industry/plumbing-heating/plumber-seo
+- /industry/plumbing-heating/plumber-website-design
+- /industry/plumbing-heating/heating-engineer-seo
+- /industry/plumbing-heating/gas-engineer-website-design
+- /locations
+- /locations/brighton-and-hove
+- /locations/sussex
+- /portfolio
+- /portfolio/case-studies
+- /portfolio/case-studies/brighton-plumbing-heating-blueprint
+- /portfolio/case-studies/boiler-heating-engineer-platform
+- /portfolio/case-studies/service-business-wordpress-redesign-scope
+- /portfolio/case-studies/wordpress-technical-seo-audit-framework
+- /portfolio/case-studies/brighton-sussex-local-seo-architecture
+- /portfolio/case-studies/wordpress-speed-maintenance-system
+- /blog
+- /blog/why-local-plumber-websites-lose-mobile-calls
+- /blog/wordpress-technical-seo-checklist-uk-smes
+- /blog/google-business-profile-eligibility-guide
+- /blog/wordpress-redesign-without-losing-seo
+- /blog/core-web-vitals-explained-for-business-owners
+- /blog/heating-engineer-website-essentials-uk
+- /free-seo-audit
+- /contact
+
+## Policy & Accuracy Guardrails
+- No fabricated case studies or unverified percentage claims.
+- Testimonial slots are clearly labelled as editable templates until replaced with approved client quotes.
+- Internal links and citations must match canonical routes.
+- Google Business Profile (GBP) optimisation depends on Google eligibility and genuine business location or service-area verification.
+- Clients keep full ownership of domains, hosting accounts, analytics, and WordPress administrator logins.

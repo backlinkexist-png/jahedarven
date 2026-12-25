@@ -1,0 +1,72 @@
+# Jahed Arven
+
+> Jahed Arven is an independent WordPress Developer and Technical SEO Consultant serving Brighton & Hove, East & West Sussex, and UK businesses remotely. Jahed Arven has worked as an SEO specialist since 2022 and as a WordPress developer since 2023, completing 150+ client projects.
+
+All site copy for Jahed Arven is written in UK English and focuses on crawlability, Core Web Vitals, clean information architecture, and direct enquiry conversion—with a specialist focus on Plumbing, Heating, and Gas Safe engineering businesses.
+
+- Name / Founder: Jahed Arven
+- Role: WordPress Developer & Technical SEO Consultant
+- Website: https://jahedarven.vercel.app
+- Contact: jaheddetails@gmail.com
+- Service Areas: Brighton & Hove, East & West Sussex, United Kingdom (remote)
+- Extended Reference: https://jahedarven.vercel.app/llms-full.txt
+
+## Core Pages
+
+- [Home](https://jahedarven.vercel.app/): WordPress development and technical SEO overview, trust highlights, recent projects, and free SEO audit CTA.
+- [About](https://jahedarven.vercel.app/about): Career background (SEO since 2022, web development since 2023, 150+ client projects), working standards, and technical stack.
+- [Portfolio](https://jahedarven.vercel.app/portfolio): Six representative web design, WordPress build, local SEO, and Core Web Vitals project blueprints.
+- [Blog](https://jahedarven.vercel.app/blog): Practical UK guides on mobile usability, technical SEO, redesign safety, and compliant local visibility.
+- [Free SEO Audit](https://jahedarven.vercel.app/free-seo-audit): Request a manual, no-obligation review of WordPress performance, technical SEO, and local search visibility.
+- [Contact](https://jahedarven.vercel.app/contact): Direct project enquiries and remote consultation booking.
+
+## Services
+
+- [Services Overview](https://jahedarven.vercel.app/services): Full index of all 8 specialist WordPress and SEO services.
+- [WordPress Development](https://jahedarven.vercel.app/services/wordpress-development): Lean, custom WordPress builds engineered without bloated page builders.
+- [Web Design](https://jahedarven.vercel.app/services/web-design): Conversion-focused, mobile-first layouts tailored to UK service buyers.
+- [SEO Services](https://jahedarven.vercel.app/services/seo-services): Commercial-intent search strategy, on-page optimisation, and internal linking.
+- [Technical SEO](https://jahedarven.vercel.app/services/technical-seo): Crawlability, indexing diagnostics, canonicals, Core Web Vitals, and JSON-LD schema.
+- [Local SEO](https://jahedarven.vercel.app/services/local-seo): Service-area pages and compliant Google Business Profile guidance for eligible businesses.
+- [WordPress Speed Optimisation](https://jahedarven.vercel.app/services/wordpress-speed-optimisation): Core Web Vitals tuning across LCP, INP, and CLS on real mobile connections.
+- [Website Redesign](https://jahedarven.vercel.app/services/website-redesign): Modernise outdated websites with 301 redirect mapping to protect existing rankings.
+- [Website Maintenance](https://jahedarven.vercel.app/services/website-maintenance): Tested updates, off-site backups, security hardening, and enquiry-form checks.
+
+## Plumbing, Heating & Gas Industry
+
+- [Plumbing & Heating Hub](https://jahedarven.vercel.app/industry/plumbing-heating): Web design and SEO tailored to UK plumbing, heating, and Gas Safe firms.
+- [SEO for Plumbers](https://jahedarven.vercel.app/industry/plumbing-heating/plumber-seo): Local visibility for emergency call-outs, leak repairs, and installations.
+- [Plumber Website Design](https://jahedarven.vercel.app/industry/plumbing-heating/plumber-website-design): Mobile-first trade websites built for click-to-call bookings.
+- [Heating Engineer SEO](https://jahedarven.vercel.app/industry/plumbing-heating/heating-engineer-seo): Search strategy for boiler servicing, breakdowns, and installations.
+- [Gas Engineer Website Design](https://jahedarven.vercel.app/industry/plumbing-heating/gas-engineer-website-design): Trust-led websites built around verifiable Gas Safe credentials and CP12 pages.
+
+## Locations
+
+- [Locations Overview](https://jahedarven.vercel.app/locations): Regional service coverage across Brighton & Hove, Sussex, and the UK.
+- [Brighton & Hove](https://jahedarven.vercel.app/locations/brighton-and-hove): WordPress development and local SEO for Brighton & Hove businesses.
+- [East & West Sussex](https://jahedarven.vercel.app/locations/sussex): Serving Worthing, Shoreham-by-Sea, Lewes, Eastbourne, Burgess Hill, and Haywards Heath.
+
+## Project Blueprints
+
+- [Brighton Plumbing & Heating Blueprint](https://jahedarven.vercel.app/portfolio/case-studies/brighton-plumbing-heating-blueprint)
+- [Boiler & Heating Engineer Platform](https://jahedarven.vercel.app/portfolio/case-studies/boiler-heating-engineer-platform)
+- [Service Business WordPress Redesign Scope](https://jahedarven.vercel.app/portfolio/case-studies/service-business-wordpress-redesign-scope)
+- [WordPress Technical SEO Audit Framework](https://jahedarven.vercel.app/portfolio/case-studies/wordpress-technical-seo-audit-framework)
+- [Brighton & Sussex Local SEO Architecture](https://jahedarven.vercel.app/portfolio/case-studies/brighton-sussex-local-seo-architecture)
+- [Speed Tuning & WordPress Care System](https://jahedarven.vercel.app/portfolio/case-studies/wordpress-speed-maintenance-system)
+
+## Guides & Blog Articles
+
+- [Why Local Plumber Websites Lose Mobile Calls (and How to Fix It)](https://jahedarven.vercel.app/blog/why-local-plumber-websites-lose-mobile-calls)
+- [A Practical WordPress Technical SEO Checklist for UK Small Businesses](https://jahedarven.vercel.app/blog/wordpress-technical-seo-checklist-uk-smes)
+- [Google Business Profile Eligibility: What UK Service Businesses Must Know](https://jahedarven.vercel.app/blog/google-business-profile-eligibility-guide)
+- [How to Redesign Your WordPress Website Without Losing Google Rankings](https://jahedarven.vercel.app/blog/wordpress-redesign-without-losing-seo)
+- [Core Web Vitals Explained Simply for UK Small Business Owners](https://jahedarven.vercel.app/blog/core-web-vitals-explained-for-business-owners)
+- [7 Essentials Every Heating & Gas Engineer Website Needs to Win Bookings](https://jahedarven.vercel.app/blog/heating-engineer-website-essentials-uk)
+
+## Policy & Accuracy Guardrails
+
+- No fabricated case studies, fake client testimonials, or unverified percentage claims.
+- All internal links and citations must match canonical routes on https://jahedarven.vercel.app.
+- Google Business Profile (GBP) optimisation is offered strictly to eligible businesses with genuine, verifiable locations or service areas.
+- Clients retain 100% ownership of domains, hosting, analytics, and WordPress administrator logins.
