@@ -5,7 +5,7 @@
 The supplied Google values are embedded directly in `index.html`:
 
 - Search Console verification token: `Xf81MYAc_I5hh4xVaElxEyiWEx2Ta7XzvNsg5RZy314`
-- GA4 Measurement ID: `G-48CX0R2W8V`
+- GA4 Measurement ID: `G-877MXD42JC`
 
 No `.env` file or Vercel environment variables are required for these two integrations. Deploy the updated site, then complete verification in Search Console and check GA4 Realtime.
 
