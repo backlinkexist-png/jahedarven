@@ -93,17 +93,7 @@ export interface TrustCardItem {
   icon: 'shield' | 'zap' | 'target' | 'users';
 }
 
-export interface TestimonialItem {
-  id: string;
-  quote: string;
-  author: string;
-  role: string;
-  location: string;
-  serviceTag: string;
-  isEditableTemplate: boolean;
-}
-
-export interface CertificationItem {
+export interface TechnicalStandardItem {
   id: string;
   title: string;
   issuer: string;
@@ -133,17 +123,15 @@ export interface ExperienceMilestone {
 export const BRAND = {
   name: 'Jahed Arven',
   role: 'WordPress Developer & Technical SEO Consultant',
-  location: 'Brighton & Hove, East & West Sussex, United Kingdom',
+  location: 'Remote service area: Brighton & Hove, East & West Sussex, and United Kingdom',
   email: 'jaheddetails@gmail.com',
   siteUrl: 'https://jahedarven.vercel.app',
   seoSince: '2022',
   webDevSince: '2023',
-  clientsCompleted: '150+',
   availability: 'Currently accepting new website builds and SEO audits (remote across the UK)',
 };
 
 export const EXPERIENCE_STATS = [
-  { label: 'Client Projects Completed', value: '150+', note: 'SEO & Web Development' },
   { label: 'SEO Specialist Since', value: '2022', note: 'Technical & Local SEO' },
   { label: 'Web Developer Since', value: '2023', note: 'Custom WordPress Builds' },
   { label: 'Direct Delivery Model', value: '1-to-1', note: 'Zero agency handoffs' },
@@ -163,10 +151,10 @@ export const EXPERIENCE_TIMELINE: ExperienceMilestone[] = [
       'Moved into WordPress and front-end web development so I could fix slow themes, broken mobile layouts, and crawl issues directly instead of handing checklists to third-party developers.',
   },
   {
-    year: 'Today',
-    title: '150+ Client Projects Completed',
+    year: 'Current',
+    title: 'WordPress & SEO in Practice',
     description:
-      'Delivered over 150 client engagements across SEO, redesigns, speed tuning, and WordPress builds—helping service businesses and UK trades turn websites into dependable enquiry channels.',
+      'Combines technical SEO with hands-on WordPress and front-end development to address crawlability, performance, usability, and conversion together.',
   },
 ];
 
@@ -215,6 +203,11 @@ export const SERVICES_NAV: NavLinkItem[] = [
 
 export const INDUSTRY_NAV: NavLinkItem[] = [
   {
+    label: 'Industries Overview',
+    href: '/industry',
+    description: 'Overview of industry-specific WordPress and SEO guidance.',
+  },
+  {
     label: 'Plumbing & Heating Hub',
     href: '/industry/plumbing-heating',
     description: 'Overview of web design and SEO for UK heating and plumbing firms.',
@@ -256,13 +249,6 @@ export const LOCATION_NAV: NavLinkItem[] = [
 
 export const TRUST_CARDS: TrustCardItem[] = [
   {
-    title: '150+ Projects Delivered',
-    metric: '150+ Clients',
-    description:
-      'Hands-on experience across SEO audits, custom WordPress builds, speed fixes, and local trade websites.',
-    icon: 'users',
-  },
-  {
     title: 'SEO Expert Since 2022',
     metric: 'Since 2022',
     description:
@@ -285,7 +271,7 @@ export const TRUST_CARDS: TrustCardItem[] = [
   },
 ];
 
-export const CERTIFICATIONS: CertificationItem[] = [
+export const TECHNICAL_STANDARDS: TechnicalStandardItem[] = [
   {
     id: 'gsc',
     title: 'Google Search Console & Analytics',
@@ -314,46 +300,13 @@ export const CERTIFICATIONS: CertificationItem[] = [
     id: 'schema',
     title: 'Schema.org JSON-LD Graph',
     issuer: 'Structured Data Practice',
-    detail: 'Valid BreadcrumbList, ProfessionalService, Service, Article, and FAQPage markup synced to visible copy.',
+    detail: 'Valid BreadcrumbList, Person, Service, Article, and FAQPage markup synced to visible copy.',
   },
   {
     id: 'gbp',
     title: 'Compliant Local SEO & GBP',
     issuer: 'Google Policy Adherence',
     detail: 'Google Business Profile guidance offered strictly for eligible, verifiable UK locations and service areas.',
-  },
-];
-
-export const TESTIMONIALS: TestimonialItem[] = [
-  {
-    id: 'review-1',
-    quote:
-      'Replace this slot in src/data/siteData.ts with an approved quote from a Brighton & Hove plumbing or trade client describing how the new site improved mobile enquiries.',
-    author: 'Verified Client Slot',
-    role: 'Director, Plumbing & Heating Firm',
-    location: 'Brighton & Hove',
-    serviceTag: 'WordPress Build & Local SEO',
-    isEditableTemplate: true,
-  },
-  {
-    id: 'review-2',
-    quote:
-      'Replace this slot with genuine feedback from a Sussex service business highlighting faster mobile load times, clearer navigation, and direct communication during redesign.',
-    author: 'Verified Client Slot',
-    role: 'Managing Director, Local SME',
-    location: 'West Sussex',
-    serviceTag: 'Website Redesign & Speed',
-    isEditableTemplate: true,
-  },
-  {
-    id: 'review-3',
-    quote:
-      'Replace this slot with an approved testimonial from a heating or Gas Safe engineer commenting on technical SEO clarity, transparent reporting, and straight answers.',
-    author: 'Verified Client Slot',
-    role: 'Lead Engineer, Heating Services',
-    location: 'East Sussex',
-    serviceTag: 'Technical SEO Audit',
-    isEditableTemplate: true,
   },
 ];
 
@@ -413,7 +366,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     metaDescription:
       'Custom WordPress development for Brighton & Hove and UK businesses. Fast, maintainable builds engineered for SEO and enquiries. Request a free audit.',
     image: SITE_IMAGES.projectBusiness,
-    imageAlt: 'Custom WordPress website displayed on a modern laptop in a bright UK studio',
+    imageAlt: 'Custom WordPress website displayed on a modern laptop in a bright workspace',
     faqs: [
       {
         question: 'Can I edit text and images myself after launch?',
@@ -621,7 +574,7 @@ export const SERVICES_DATA: ServiceItem[] = [
       'Full site crawl covering status codes, redirect chains, and orphan pages',
       'Canonical tags, robots.txt, and XML sitemap configuration',
       'Core Web Vitals diagnostic covering LCP, INP, and CLS issues',
-      'Valid JSON-LD structured data (ProfessionalService, Service, Breadcrumb, FAQ)',
+      'Valid JSON-LD structured data (Person, Service, Breadcrumb, FAQ)',
       'Internal linking repair and CSS/JS rendering checks',
     ],
     enquiryImpact: [
@@ -729,7 +682,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     metaDescription:
       'Local SEO for Brighton & Hove and Sussex businesses. Reach genuine nearby customers with service-area pages and compliant GBP guidance. Get a free audit.',
     image: SITE_IMAGES.heroWorkspace,
-    imageAlt: 'Brighton & Hove coastal studio representing local Sussex SEO services',
+    imageAlt: 'Coastal imagery illustrating Brighton & Hove service-area SEO',
     faqs: [
       {
         question: 'Do you optimise Google Business Profiles for every business?',
@@ -966,7 +919,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     metaDescription:
       'Dependable WordPress maintenance, updates, off-site backups, and security checks for Brighton & Hove and UK businesses. Contact Jahed Arven today.',
     image: SITE_IMAGES.projectHeating,
-    imageAlt: 'Clean studio monitor showing well-maintained UK service business website',
+    imageAlt: 'Monitor showing a well-maintained UK service business website',
     faqs: [
       {
         question: 'Do you test updates before putting them live?',
@@ -1188,7 +1141,7 @@ export const INDUSTRIES_DATA: IndustryItem[] = [
     metaDescription:
       'SEO for heating engineers targeting boiler installations, servicing, and heating repairs across Brighton, Sussex, and the UK. Request a free SEO audit.',
     image: SITE_IMAGES.projectHeating,
-    imageAlt: 'Heating and boiler services website displayed on a studio desktop monitor',
+    imageAlt: 'Heating and boiler services website displayed on a desktop monitor',
     faqs: [
       {
         question: 'Can SEO help heating engineers outside winter breakdown season?',
@@ -1613,7 +1566,7 @@ export const BLOG_POSTS: BlogPost[] = [
     summary:
       'Setting up a local profile the wrong way leads to suspensions. Here is how genuine location and service-area businesses stay compliant.',
     image: SITE_IMAGES.heroWorkspace,
-    imageAlt: 'Brighton & Hove coastal studio representing genuine UK local businesses',
+    imageAlt: 'Coastal imagery illustrating local search for UK service businesses',
     takeaways: [
       'Only businesses with genuine, in-person customer contact at a real address or verified service area qualify.',
       'Virtual offices and unstaffed mail-drop addresses breach Google Business Profile guidelines.',
@@ -1762,10 +1715,12 @@ export const ALL_VALID_ROUTES = new Set<string>([
   '/locations/brighton-and-hove',
   '/locations/sussex',
   '/portfolio',
-  '/portfolio/case-studies',
   ...PROJECT_BLUEPRINTS.map((p) => p.href),
   '/blog',
   ...BLOG_POSTS.map((b) => b.href),
   '/free-seo-audit',
   '/contact',
+  '/privacy-policy',
+  '/cookie-policy',
+  '/terms-and-conditions',
 ]);

@@ -1,7 +1,7 @@
 # Jahed Arven — Extended AI Reference
 
 ## Positioning
-Jahed Arven is an independent WordPress Developer and Technical SEO Consultant based around Brighton & Hove and Sussex, working locally and remotely across the UK. Content is written in UK English with a focus on crawlability, Core Web Vitals, clear information architecture, and enquiry conversion.
+Jahed Arven is an independent WordPress Developer and Technical SEO Consultant serving Brighton & Hove and Sussex remotely, as well as businesses across the UK. Content is written in UK English with a focus on crawlability, Core Web Vitals, clear information architecture, and enquiry conversion.
 
 ## Canonical Route Map
 - /

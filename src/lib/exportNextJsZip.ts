@@ -509,7 +509,6 @@ export interface BlogPostItem {
   location: '${BRAND.location}',
   seoSince: '${BRAND.seoSince}',
   webDevSince: '${BRAND.webDevSince}',
-  clientsCompleted: '${BRAND.clientsCompleted}',
   experienceStats: ${JSON.stringify(EXPERIENCE_STATS, null, 2)},
   experienceTimeline: ${JSON.stringify(EXPERIENCE_TIMELINE, null, 2)},
   socialLinks: ${JSON.stringify(SOCIAL_LINKS, null, 2)},
@@ -530,7 +529,7 @@ export interface BlogPostItem {
   const mapExportImage = (url?: string): string => {
     if (!url) return '/images/project-technical-seo.jpg';
     if (url.includes('hero_wordpress_seo')) return '/images/hero-workspace.jpg';
-    if (url.includes('about_jahed_portrait')) return '/images/about-portrait.jpg';
+    if (url.includes('jahedarvenn')) return '/images/about-portrait.jpg';
     if (url.includes('web_project_plumbing')) return '/images/project-plumbing.jpg';
     if (url.includes('web_project_heating')) return '/images/project-heating.jpg';
     if (url.includes('web_project_business')) return '/images/project-business.jpg';
@@ -677,13 +676,15 @@ export function buildServiceSchema({
       url: siteConfig.baseUrl,
       name: siteConfig.name,
       inLanguage: 'en-GB',
+      publisher: { '@id': \`\${siteConfig.baseUrl}/#person\` },
     },
     {
-      '@type': 'ProfessionalService',
-      '@id': \`\${siteConfig.baseUrl}/#business\`,
+      '@type': 'Person',
+      '@id': \`\${siteConfig.baseUrl}/#person\`,
       name: siteConfig.name,
+      url: siteConfig.baseUrl,
       email: siteConfig.email,
-      areaServed: ['Brighton and Hove', 'Sussex', 'United Kingdom'],
+      jobTitle: siteConfig.role,
     },
     {
       '@type': 'WebPage',
@@ -692,6 +693,14 @@ export function buildServiceSchema({
       name,
       description,
       inLanguage: 'en-GB',
+    },
+    {
+      '@type': 'Service',
+      '@id': \`\${url}#service\`,
+      name,
+      description,
+      provider: { '@id': \`\${siteConfig.baseUrl}/#person\` },
+      areaServed: ['Brighton and Hove', 'Sussex', 'United Kingdom'],
     },
     {
       '@type': 'BreadcrumbList',
@@ -1310,7 +1319,7 @@ export default function HomePage() {
               Why Choose Me for WordPress Development and SEO?
             </h2>
             <p className="mt-4 text-base text-[#052A44]/80">
-              SEO specialist since {siteConfig.seoSince} and WordPress developer since {siteConfig.webDevSince}, with {siteConfig.clientsCompleted} completed client projects—no agency layers or bloated page builders.
+              SEO specialist since {siteConfig.seoSince} and WordPress developer since {siteConfig.webDevSince}, combining both disciplines without agency layers or bloated page builders.
             </p>
             <div className="mt-6 grid grid-cols-3 gap-3">
               {siteConfig.experienceStats.slice(0, 3).map((stat) => (
@@ -1476,11 +1485,11 @@ export default function AboutPage() {
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-7">
             <p className="text-sm font-medium text-[#17C3C9]">
-              SEO Since {siteConfig.seoSince} · Web Dev Since {siteConfig.webDevSince} · {siteConfig.clientsCompleted} Projects
+              SEO Since {siteConfig.seoSince} · Web Dev Since {siteConfig.webDevSince}
             </p>
             <h1 className="mt-3 font-heading text-4xl font-extrabold sm:text-5xl">About {siteConfig.name}</h1>
             <p className="mt-4 max-w-2xl text-white/85">
-              I started working as an SEO specialist in {siteConfig.seoSince} and expanded into WordPress web development in {siteConfig.webDevSince}, completing {siteConfig.clientsCompleted} client projects across technical SEO, local search, and fast service-business websites.
+              I started working as an SEO specialist in {siteConfig.seoSince} and expanded into WordPress web development in {siteConfig.webDevSince}, combining technical SEO, local search, and fast service-business websites.
             </p>
           </div>
           <div className="lg:col-span-5">
@@ -1713,7 +1722,7 @@ export default function PortfolioPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h1 className="font-heading text-4xl font-extrabold sm:text-5xl">WordPress &amp; SEO Portfolio</h1>
           <p className="mt-4 max-w-2xl text-white/85">
-            {siteConfig.clientsCompleted} completed projects across SEO (since {siteConfig.seoSince}) and web development (since {siteConfig.webDevSince}).
+            These representative project blueprints illustrate possible SEO and web development scopes; they are not claimed client case studies.
           </p>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {siteConfig.experienceStats.map((stat) => (
@@ -1805,7 +1814,7 @@ export default function BlogPage() {
       <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Blog', href: '/blog' }]} />
       <section className="bg-[#052A44] py-16 text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-sm font-medium text-[#17C3C9]">Insights from {siteConfig.clientsCompleted} projects · SEO since {siteConfig.seoSince}</p>
+          <p className="text-sm font-medium text-[#17C3C9]">Practical guides · WordPress, technical SEO &amp; local visibility</p>
           <h1 className="mt-2 font-heading text-4xl font-extrabold sm:text-5xl">WordPress &amp; Technical SEO Blog</h1>
         </div>
       </section>
@@ -1874,7 +1883,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         <div className="mt-10 rounded-xl border border-[#052A44]/15 bg-[#EAF3F8] p-5">
           <p className="font-heading text-sm font-bold text-[#052A44]">Written by {siteConfig.name}</p>
           <p className="mt-1 text-xs text-[#052A44]/80">
-            SEO specialist since {siteConfig.seoSince} and WordPress developer since {siteConfig.webDevSince}, with {siteConfig.clientsCompleted} completed client projects.
+            SEO specialist since {siteConfig.seoSince} and WordPress developer since {siteConfig.webDevSince}, working across technical SEO and WordPress development.
           </p>
         </div>
       </article>

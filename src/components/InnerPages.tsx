@@ -8,7 +8,6 @@ import {
   Flame,
   Layers,
   MapPin,
-  Quote,
   ShieldCheck,
   Wrench,
 } from 'lucide-react';
@@ -20,9 +19,10 @@ import {
   BLOG_POSTS,
   BRAND,
   BlogPost,
-  CERTIFICATIONS,
+  TECHNICAL_STANDARDS,
   EXPERIENCE_STATS,
   EXPERIENCE_TIMELINE,
+  INDUSTRY_NAV,
   INDUSTRIES_DATA,
   IndustryItem,
   LOCATIONS_DATA,
@@ -30,7 +30,6 @@ import {
   ProjectBlueprint,
   SERVICES_DATA,
   ServiceItem,
-  TESTIMONIALS,
 } from '../data/siteData';
 
 interface NavHandler {
@@ -527,12 +526,58 @@ export function ServiceDetailPage({
 /* ===========================
    INDUSTRY HUB (Plumbing & Heating)
    =========================== */
+export function IndustryIndexPage({ onNavigate }: NavHandler) {
+  const industryPages = INDUSTRY_NAV.filter((item) => item.href !== '/industry');
+
+  return (
+    <>
+      <Breadcrumb
+        items={[{ name: 'Home', href: '/' }, { name: 'Industries', href: '/industry' }]}
+        onNavigate={onNavigate}
+      />
+      <section className="bg-gradient-to-br from-[#031D30] via-[#052A44] to-[#083B57] py-14 text-white sm:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <p className="text-sm font-medium text-[#17C3C9]">Industries served remotely</p>
+          <h1 className="mt-3 max-w-3xl font-heading text-3xl font-extrabold tracking-tight sm:text-5xl">
+            WordPress Development &amp; SEO by Industry
+          </h1>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/85">
+            Explore practical website and search guidance for service businesses, with a dedicated section for plumbing, heating, and gas engineering.
+          </p>
+        </div>
+      </section>
+      <section className="bg-white py-14 sm:py-20">
+        <div className="mx-auto grid max-w-7xl gap-5 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-3 lg:px-8">
+          {industryPages.map((item) => (
+            <article key={item.href} className={`rounded-xl p-6 ${heroMixedCard}`}>
+              <h2 className="font-heading text-xl font-bold text-[#052A44]">{item.label}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-[#052A44]/80">{item.description}</p>
+              <a
+                href={item.href}
+                onClick={(event) => {
+                  event.preventDefault();
+                  onNavigate(item.href);
+                }}
+                className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#052A44] underline decoration-[#17C3C9] underline-offset-4"
+              >
+                Explore this industry <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </article>
+          ))}
+        </div>
+      </section>
+      <ClosingCtaBand onNavigate={onNavigate} />
+    </>
+  );
+}
+
 export function IndustryHubPage({ onNavigate }: NavHandler) {
   return (
     <>
       <Breadcrumb
         items={[
           { name: 'Home', href: '/' },
+          { name: 'Industries', href: '/industry' },
           { name: 'Plumbing & Heating', href: '/industry/plumbing-heating' },
         ]}
         onNavigate={onNavigate}
@@ -1147,16 +1192,15 @@ export function AboutPage({ onNavigate }: NavHandler) {
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-7">
             <p className="text-sm font-medium text-[#17C3C9]">
-              SEO Since {BRAND.seoSince} &middot; Web Dev Since {BRAND.webDevSince} &middot; {BRAND.clientsCompleted} Projects
+              SEO Since {BRAND.seoSince} &middot; Web Dev Since {BRAND.webDevSince}
             </p>
             <h1 className="mt-3 font-heading text-3xl font-extrabold tracking-tight sm:text-5xl">
               About {BRAND.name}
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/85">
               I started working as an SEO specialist in {BRAND.seoSince} and expanded into
-              WordPress web development in {BRAND.webDevSince}. Over {BRAND.clientsCompleted} completed
-              client projects later, I help Brighton &amp; Hove and UK businesses build
-              fast, search-ready websites that bring genuine enquiries.
+              WordPress web development in {BRAND.webDevSince}. I help Brighton &amp; Hove
+              and UK businesses build fast, search-ready websites that bring genuine enquiries.
             </p>
             <div className="mt-7 flex flex-wrap gap-4">
               <a
@@ -1190,6 +1234,8 @@ export function AboutPage({ onNavigate }: NavHandler) {
                 aspectClass="aspect-[3/4]"
                 objectPosition="object-top"
                 fallbackTitle={BRAND.name}
+                loading="eager"
+                fetchPriority="high"
               />
               <div className="border-t border-white/10 bg-[#031D30] px-5 py-3.5 text-center">
                 <p className="font-heading text-sm font-bold text-white">{BRAND.name}</p>
@@ -1233,9 +1279,9 @@ export function AboutPage({ onNavigate }: NavHandler) {
               <p className="mt-4 text-[15px] leading-relaxed text-[#052A44]/85">
                 In {BRAND.webDevSince}, I expanded into hands-on WordPress and front-end
                 web development so I could diagnose and fix speed, layout, crawl, and
-                conversion bottlenecks under one roof. Across more than{' '}
-                {BRAND.clientsCompleted} client projects, that combined approach has
-                remained the fastest way to turn websites into reliable enquiry channels.
+                conversion bottlenecks under one roof. That combined approach brings
+                implementation and search considerations together rather than leaving
+                audit recommendations with a separate developer.
               </p>
             </div>
 
@@ -1314,10 +1360,10 @@ export function AboutPage({ onNavigate }: NavHandler) {
       <section className="bg-[#DFFBFA]/55 py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="font-heading text-2xl font-extrabold text-[#052A44] sm:text-3xl">
-            Technical Stack &amp; Core Standards
+            Technical Expertise &amp; Working Standards
           </h2>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {CERTIFICATIONS.map((cert) => (
+            {TECHNICAL_STANDARDS.map((cert) => (
               <div key={cert.id} className={`rounded-xl p-6 ${heroMixedCard}`}>
                 <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#052A44] text-[#17C3C9]">
                   <Award className="h-5 w-5" aria-hidden="true" />
@@ -1371,48 +1417,6 @@ export function AboutPage({ onNavigate }: NavHandler) {
         </div>
       </section>
 
-      {/* 6. Editable Verified Client Feedback Slots */}
-      <section className="bg-[#DFFBFA]/45 py-14 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <h2 className="font-heading text-2xl font-extrabold text-[#052A44] sm:text-3xl">
-              Client Feedback &amp; Testimonials
-            </h2>
-            <p className="mt-2.5 text-sm leading-relaxed text-[#052A44]/80 sm:text-base">
-              Verified client quotes are published strictly with permission. Replace
-              these clearly marked template slots in your site data file as approved
-              reviews come in.
-            </p>
-          </div>
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {TESTIMONIALS.map((review) => (
-              <article
-                key={review.id}
-                className={`flex flex-col justify-between rounded-xl p-6 ${heroMixedCard}`}
-              >
-                <div>
-                  <Quote className="h-5 w-5 text-[#0D9FA8]" aria-hidden="true" />
-                  <p className="mt-3 text-sm leading-relaxed text-[#052A44]/85">
-                    “{review.quote}”
-                  </p>
-                </div>
-                <div className="mt-5 border-t border-[#052A44]/12 pt-4">
-                  <p className="font-heading text-sm font-bold text-[#052A44]">
-                    {review.author}
-                  </p>
-                  <p className="mt-0.5 text-xs text-[#052A44]/70">
-                    {review.role} &middot; {review.location}
-                  </p>
-                  <p className="mt-1 text-xs font-semibold text-[#0D9FA8]">
-                    {review.serviceTag}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <ClosingCtaBand onNavigate={onNavigate} />
     </>
   );
@@ -1440,16 +1444,15 @@ export function PortfolioPage({ onNavigate }: NavHandler) {
       <section className="bg-gradient-to-br from-[#031D30] via-[#052A44] to-[#083B57] py-14 text-white sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="text-sm font-medium text-[#17C3C9]">
-            {BRAND.clientsCompleted} Projects Delivered &middot; Since {BRAND.seoSince}
+            Representative scopes &middot; WordPress &amp; SEO
           </p>
           <h1 className="mt-3 max-w-3xl font-heading text-3xl font-extrabold tracking-tight sm:text-5xl">
-            WordPress &amp; SEO Portfolio
+            WordPress &amp; SEO Project Blueprints
           </h1>
           <p className="mt-4 max-w-2xl text-base text-white/85">
-            Alongside {BRAND.clientsCompleted} completed client engagements in SEO
-            (since {BRAND.seoSince}) and web development (since {BRAND.webDevSince}),
-            these six detailed blueprints showcase the exact build standards, mobile
-            structure, and technical SEO checklists applied to every project.
+            These six illustrative blueprints show possible SEO and web development
+            scopes, mobile structures, and technical checklists. They are examples,
+            not claimed client case studies.
           </p>
 
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -1781,15 +1784,15 @@ export function BlogIndexPage({ onNavigate }: NavHandler) {
       <section className="bg-gradient-to-br from-[#031D30] via-[#052A44] to-[#083B57] py-14 text-white sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="text-sm font-medium text-[#17C3C9]">
-            Insights From {BRAND.clientsCompleted} Projects &middot; SEO Since {BRAND.seoSince}
+            Practical guides &middot; WordPress, technical SEO &amp; local visibility
           </p>
           <h1 className="mt-3 max-w-3xl font-heading text-3xl font-extrabold tracking-tight sm:text-5xl">
             WordPress &amp; Technical SEO Guides
           </h1>
           <p className="mt-4 max-w-2xl text-base text-white/85">
             Practical UK guides covering mobile conversions, technical WordPress SEO,
-            website redesign safety, and compliant local visibility—written from
-            real client work without fluff or filler.
+            website redesign safety, and compliant local visibility, with actionable
+            steps rather than unsupported performance claims.
           </p>
         </div>
       </section>
@@ -1888,6 +1891,8 @@ export function BlogIndexPage({ onNavigate }: NavHandler) {
                   alt={post.imageAlt ?? post.title}
                   aspectClass="aspect-[16/10]"
                   fallbackTitle={post.title}
+                  loading="eager"
+                  fetchPriority="high"
                 />
                 <div className="flex flex-1 flex-col justify-between p-6">
                   <div>
@@ -2051,9 +2056,8 @@ export function BlogDetailPage({
                 </p>
                 <p className="mt-1 text-sm leading-relaxed text-[#052A44]/80">
                   SEO specialist since {BRAND.seoSince} and WordPress developer since{' '}
-                  {BRAND.webDevSince}, with {BRAND.clientsCompleted} completed client
-                  projects across technical SEO, speed optimisation, and UK service
-                  business websites.
+                    {BRAND.webDevSince}, working across technical SEO, speed optimisation,
+                    and UK service-business websites.
                 </p>
                 <a
                   href="/about"

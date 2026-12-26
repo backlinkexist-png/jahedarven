@@ -31,6 +31,9 @@
     <loc>https://jahedarven.vercel.app/contact</loc>
   </url>
   <url>
+    <loc>https://jahedarven.vercel.app/cookie-policy</loc>
+  </url>
+  <url>
     <loc>https://jahedarven.vercel.app/free-seo-audit</loc>
   </url>
   <url>
@@ -64,7 +67,7 @@
     <loc>https://jahedarven.vercel.app/portfolio</loc>
   </url>
   <url>
-    <loc>https://jahedarven.vercel.app/portfolio/case-studies</loc>
+    <loc>https://jahedarven.vercel.app/privacy-policy</loc>
   </url>
   <url>
     <loc>https://jahedarven.vercel.app/portfolio/case-studies/boiler-heating-engineer-platform</loc>
@@ -110,5 +113,8 @@
   </url>
   <url>
     <loc>https://jahedarven.vercel.app/services/wordpress-speed-optimisation</loc>
+  </url>
+  <url>
+    <loc>https://jahedarven.vercel.app/terms-and-conditions</loc>
   </url>
 </urlset>

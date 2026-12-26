@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { ArrowRight, CheckCircle2, Mail, ShieldCheck } from 'lucide-react';
+import { ArrowRight, CheckCircle2, LoaderCircle, Mail, ShieldCheck } from 'lucide-react';
 import Breadcrumb from './Breadcrumb';
 import FaqAccordion from './FaqAccordion';
+import { SmartImage } from './ProjectVisual';
 import WhatsAppIcon from './WhatsAppIcon';
-import { WHATSAPP_CONTACT, getWhatsAppUrl } from '../config/site';
+import { SITE_IMAGES, WHATSAPP_CONTACT, getWhatsAppUrl } from '../config/site';
 import { BRAND, FaqItem } from '../data/siteData';
 
 interface LeadFormPageProps {
@@ -51,6 +52,8 @@ export default function LeadFormPage({ mode, onNavigate }: LeadFormPageProps) {
   const [message, setMessage] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   const validate = () => {
     const nextErrors: Record<string, string> = {};
@@ -73,10 +76,37 @@ export default function LeadFormPage({ mode, onNavigate }: LeadFormPageProps) {
     return Object.keys(nextErrors).length === 0;
   };
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!validate()) return;
-    setSubmitted(true);
+
+    setSubmitting(true);
+    setSubmitError('');
+    const companyWebsite = new FormData(event.currentTarget).get('companyWebsite');
+    try {
+      const response = await fetch('/api/lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mode, name, email, website, businessType, message, companyWebsite }),
+      });
+      const result = (await response.json().catch(() => ({}))) as { error?: string };
+      if (!response.ok) {
+        throw new Error(result.error ?? 'Your message could not be sent. Please try again.');
+      }
+
+      setSubmitted(true);
+      if (window.analyticsAllowed) {
+        window.gtag?.('event', 'generate_lead', {
+          form_name: isAudit ? 'free_seo_audit' : 'contact',
+        });
+      }
+    } catch (error) {
+      setSubmitError(
+        error instanceof Error ? error.message : 'Your message could not be sent. Please try again.'
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleReset = () => {
@@ -87,6 +117,7 @@ export default function LeadFormPage({ mode, onNavigate }: LeadFormPageProps) {
     setMessage('');
     setErrors({});
     setSubmitted(false);
+    setSubmitError('');
   };
 
   const pageTitle = isAudit
@@ -122,19 +153,17 @@ export default function LeadFormPage({ mode, onNavigate }: LeadFormPageProps) {
           </div>
           <div className="lg:col-span-5">
             <div className="overflow-hidden rounded-xl border border-white/15">
-              <img
-                src={
-                  isAudit
-                    ? '/src/assets/images/web_project_technical_seo_1798063883190.jpg'
-                    : '/src/assets/images/hero_wordpress_seo_1798063878745.jpg'
-                }
+              <SmartImage
+                src={isAudit ? SITE_IMAGES.projectTechnicalSeo : SITE_IMAGES.heroWorkspace}
                 alt={
                   isAudit
                     ? 'Manual technical SEO and Core Web Vitals audit workspace'
-                    : 'Brighton WordPress developer and SEO consultant studio desk'
+                    : 'WordPress development and SEO workspace'
                 }
-                referrerPolicy="no-referrer"
-                className="aspect-[16/10] w-full object-cover"
+                aspectClass="aspect-[16/10]"
+                loading="eager"
+                fetchPriority="high"
+                fallbackTitle={pageTitle}
               />
             </div>
           </div>
@@ -154,24 +183,17 @@ export default function LeadFormPage({ mode, onNavigate }: LeadFormPageProps) {
                   <div className="flex items-center gap-3 text-[#052A44]">
                     <CheckCircle2 className="h-6 w-6 text-[#0D9FA8]" aria-hidden="true" />
                     <h2 className="font-heading text-2xl font-bold">
-                      {isAudit ? 'Audit request recorded' : 'Message recorded'}
+                      {isAudit ? 'Audit request sent' : 'Message sent'}
                     </h2>
                   </div>
                   <p className="mt-3 text-[15px] leading-relaxed text-[#052A44]/85">
                     Thank you, <span className="font-semibold">{name}</span>. Your{' '}
-                    {isAudit ? `details for ${website}` : 'enquiry'} have been prepared
-                    for review. To send it directly right now, email{' '}
-                    <a
-                      href={`mailto:${BRAND.email}?subject=${encodeURIComponent(
-                        isAudit ? `Free SEO Audit Request: ${website}` : `Website Enquiry from ${name}`
-                      )}&body=${encodeURIComponent(
-                        `Name: ${name}\nEmail: ${email}\nWebsite: ${website || 'Not provided'}\nBusiness Type: ${businessType}\n\n${message}`
-                      )}`}
-                      className="font-semibold text-[#052A44] underline decoration-[#17C3C9] decoration-2 underline-offset-4"
-                    >
+                    {isAudit ? 'audit request' : 'message'} has been sent. Jahed will reply
+                    to {email}. You can also email{' '}
+                    <a href={`mailto:${BRAND.email}`} className="font-semibold underline">
                       {BRAND.email}
                     </a>{' '}
-                    with your pre-filled summary.
+                    if you need to add anything.
                   </p>
                   <div className="mt-6 flex flex-wrap gap-3">
                     <button
@@ -200,6 +222,13 @@ export default function LeadFormPage({ mode, onNavigate }: LeadFormPageProps) {
                   noValidate
                   className="rounded-xl border border-[#052A44]/12 bg-white p-6 sm:p-8"
                 >
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -left-[10000px] h-px w-px overflow-hidden"
+                  >
+                    <label htmlFor="company-website">Leave this field blank</label>
+                    <input id="company-website" name="companyWebsite" tabIndex={-1} autoComplete="off" />
+                  </div>
                   <h2 className="font-heading text-2xl font-bold text-[#052A44]">
                     {isAudit ? 'Tell me about your website' : 'Send a message'}
                   </h2>
@@ -219,15 +248,17 @@ export default function LeadFormPage({ mode, onNavigate }: LeadFormPageProps) {
                         id="lead-name"
                         name="name"
                         type="text"
+                        required
                         autoComplete="name"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         aria-invalid={Boolean(errors.name)}
+                        aria-describedby={errors.name ? 'lead-name-error' : undefined}
                         className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#052A44]/20 bg-white px-3.5 py-2.5 text-sm text-[#052A44] placeholder:text-[#052A44]/40 focus:border-[#052A44] focus:outline-2 focus:outline-offset-0 focus:outline-[#17C3C9]"
                         placeholder="e.g. Mark Davies"
                       />
                       {errors.name && (
-                        <p className="mt-1.5 text-xs font-medium text-red-700">
+                        <p id="lead-name-error" className="mt-1.5 text-xs font-medium text-red-700">
                           {errors.name}
                         </p>
                       )}
@@ -244,15 +275,17 @@ export default function LeadFormPage({ mode, onNavigate }: LeadFormPageProps) {
                         id="lead-email"
                         name="email"
                         type="email"
+                        required
                         autoComplete="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         aria-invalid={Boolean(errors.email)}
+                        aria-describedby={errors.email ? 'lead-email-error' : undefined}
                         className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#052A44]/20 bg-white px-3.5 py-2.5 text-sm text-[#052A44] placeholder:text-[#052A44]/40 focus:border-[#052A44] focus:outline-2 focus:outline-offset-0 focus:outline-[#17C3C9]"
                         placeholder="you@company.co.uk"
                       />
                       {errors.email && (
-                        <p className="mt-1.5 text-xs font-medium text-red-700">
+                        <p id="lead-email-error" className="mt-1.5 text-xs font-medium text-red-700">
                           {errors.email}
                         </p>
                       )}
@@ -271,14 +304,16 @@ export default function LeadFormPage({ mode, onNavigate }: LeadFormPageProps) {
                         id="lead-website"
                         name="website"
                         type="url"
+                        required={isAudit}
                         value={website}
                         onChange={(e) => setWebsite(e.target.value)}
                         aria-invalid={Boolean(errors.website)}
+                        aria-describedby={errors.website ? 'lead-website-error' : undefined}
                         className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#052A44]/20 bg-white px-3.5 py-2.5 text-sm text-[#052A44] placeholder:text-[#052A44]/40 focus:border-[#052A44] focus:outline-2 focus:outline-offset-0 focus:outline-[#17C3C9]"
                         placeholder="https://yourbusiness.co.uk"
                       />
                       {errors.website && (
-                        <p className="mt-1.5 text-xs font-medium text-red-700">
+                        <p id="lead-website-error" className="mt-1.5 text-xs font-medium text-red-700">
                           {errors.website}
                         </p>
                       )}
@@ -318,9 +353,11 @@ export default function LeadFormPage({ mode, onNavigate }: LeadFormPageProps) {
                       id="lead-message"
                       name="message"
                       rows={4}
+                      required={!isAudit}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       aria-invalid={Boolean(errors.message)}
+                      aria-describedby={errors.message ? 'lead-message-error' : undefined}
                       className="mt-1.5 w-full rounded-lg border border-[#052A44]/20 bg-white px-3.5 py-2.5 text-sm text-[#052A44] placeholder:text-[#052A44]/40 focus:border-[#052A44] focus:outline-2 focus:outline-offset-0 focus:outline-[#17C3C9]"
                       placeholder={
                         isAudit
@@ -329,23 +366,34 @@ export default function LeadFormPage({ mode, onNavigate }: LeadFormPageProps) {
                       }
                     />
                     {errors.message && (
-                      <p className="mt-1.5 text-xs font-medium text-red-700">
+                      <p id="lead-message-error" className="mt-1.5 text-xs font-medium text-red-700">
                         {errors.message}
                       </p>
                     )}
                   </div>
 
                   <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    {submitError && (
+                      <p role="alert" className="text-sm font-medium text-red-700 sm:basis-full">
+                        {submitError}
+                      </p>
+                    )}
                     <button
                       type="submit"
+                      disabled={submitting}
+                      aria-busy={submitting}
                       className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-[#17C3C9] px-6 py-3 text-sm font-semibold text-[#052A44] whitespace-nowrap transition-colors hover:bg-[#0D9FA8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052A44]"
                     >
-                      {isAudit ? 'Request Free SEO Audit' : 'Send Message'}
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      {submitting ? 'Sending...' : isAudit ? 'Request Free SEO Audit' : 'Send Message'}
+                      {submitting ? (
+                        <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />
+                      ) : (
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      )}
                     </button>
                     <p className="inline-flex items-center gap-1.5 text-xs text-[#052A44]/65">
                       <ShieldCheck className="h-4 w-4 shrink-0 text-[#0D9FA8]" aria-hidden="true" />
-                      <span>Never shared with third parties. No spam lists.</span>
+                      <span>Used only to respond to your enquiry; not sold or added to a marketing list.</span>
                     </p>
                   </div>
                 </form>

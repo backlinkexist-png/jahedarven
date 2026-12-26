@@ -1,14 +1,13 @@
 # Jahed Arven — Extended AI Reference
 
 ## Positioning
-Jahed Arven is an independent WordPress Developer and Technical SEO Consultant based around Brighton & Hove and Sussex, working locally and remotely across the UK. Content is written in UK English with a focus on crawlability, Core Web Vitals, clear information architecture, and enquiry conversion.
+Jahed Arven is an independent WordPress Developer and Technical SEO Consultant serving Brighton & Hove and Sussex remotely, as well as businesses across the UK. Content is written in UK English with a focus on crawlability, Core Web Vitals, clear information architecture, and enquiry conversion.
 
 ## Experience & Trust Facts
 - Name: Jahed Arven
 - Role: Independent WordPress Developer & Technical SEO Consultant
 - SEO Specialist since: 2022
 - WordPress & Web Developer since: 2023
-- Client projects completed: 150+
 - Delivery model: 1-to-1 direct specialist (zero agency handoffs, no long lock-in contracts)
 - Contact email: jaheddetails@gmail.com
 - Primary website: https://jahedarven.vercel.app
@@ -35,7 +34,6 @@ Jahed Arven is an independent WordPress Developer and Technical SEO Consultant b
 - /locations/brighton-and-hove
 - /locations/sussex
 - /portfolio
-- /portfolio/case-studies
 - /portfolio/case-studies/brighton-plumbing-heating-blueprint
 - /portfolio/case-studies/boiler-heating-engineer-platform
 - /portfolio/case-studies/service-business-wordpress-redesign-scope
@@ -51,6 +49,9 @@ Jahed Arven is an independent WordPress Developer and Technical SEO Consultant b
 - /blog/heating-engineer-website-essentials-uk
 - /free-seo-audit
 - /contact
+- /privacy-policy
+- /cookie-policy
+- /terms-and-conditions
 
 ## Policy & Accuracy Guardrails
 - No fabricated case studies or unverified percentage claims.

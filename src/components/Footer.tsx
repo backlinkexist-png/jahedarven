@@ -42,7 +42,7 @@ export default function Footer({ onNavigate }: FooterProps) {
             <div className="mt-5 flex flex-col gap-2 text-sm text-white/80">
               <div className="flex items-center gap-2">
                 <MapPin className="h-4 w-4 shrink-0 text-[#17C3C9]" aria-hidden="true" />
-                <span>Brighton &amp; Hove, Sussex, UK (remote across the UK)</span>
+                <span>Service area: Brighton &amp; Hove and Sussex; remote across the UK</span>
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="h-4 w-4 shrink-0 text-[#17C3C9]" aria-hidden="true" />
@@ -177,9 +177,17 @@ export default function Footer({ onNavigate }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/65 sm:flex-row sm:items-center">
-          <p>&copy; {new Date().getFullYear()} {BRAND.name}. All rights reserved.</p>
-          <p>
+        <div className="mt-12 border-t border-white/10 pt-6 text-xs text-white/65">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+            <p>&copy; {new Date().getFullYear()} {BRAND.name}. All rights reserved.</p>
+            <nav aria-label="Legal and privacy links" className="flex flex-wrap gap-x-5 gap-y-2">
+              <a href="/privacy-policy" onClick={(event) => handleLink(event, '/privacy-policy')} className="hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-[#17C3C9]">Privacy</a>
+              <a href="/cookie-policy" onClick={(event) => handleLink(event, '/cookie-policy')} className="hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-[#17C3C9]">Cookies</a>
+              <a href="/terms-and-conditions" onClick={(event) => handleLink(event, '/terms-and-conditions')} className="hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-[#17C3C9]">Terms</a>
+              <button type="button" onClick={() => window.dispatchEvent(new Event('open-cookie-preferences'))} className="hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-[#17C3C9]">Cookie settings</button>
+            </nav>
+          </div>
+          <p className="mt-4">
             Google Business Profile optimisation is provided only for eligible
             businesses meeting Google’s location guidelines.
           </p>

@@ -9,7 +9,6 @@ import {
   Globe,
   Layers,
   MapPin,
-  Quote,
   RefreshCw,
   Search,
   ShieldCheck,
@@ -24,12 +23,11 @@ import { SITE_IMAGES } from '../config/site';
 import {
   BLOG_POSTS,
   BRAND,
-  CERTIFICATIONS,
+  TECHNICAL_STANDARDS,
   EXPERIENCE_STATS,
   HOME_FAQS,
   PROJECT_BLUEPRINTS,
   ProjectBlueprint,
-  TESTIMONIALS,
   TRUST_CARDS,
   TrustCardItem,
 } from '../data/siteData';
@@ -97,7 +95,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
             {/* Left Copy Column */}
             <div className="lg:col-span-6">
               <p className="text-sm font-medium text-[#17C3C9]">
-                Independent WordPress Developer Brighton &middot; Hove &middot; UK Remote
+                WordPress Developer &middot; Brighton &amp; Hove Service Area &middot; UK Remote
               </p>
               <h1 className="mt-4 max-w-2xl font-heading text-3xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl sm:leading-[1.08] lg:text-[52px]">
                 WordPress Development &amp; SEO Services for Growing Businesses
@@ -141,9 +139,11 @@ export default function HomePage({ onNavigate }: HomePageProps) {
               <div className="group overflow-hidden rounded-2xl border border-white/15 bg-[#031D30] shadow-2xl shadow-black/30">
                 <SmartImage
                   src={SITE_IMAGES.heroWorkspace}
-                  alt="Brighton coastal studio workspace displaying a custom WordPress website and search analytics monitor"
+                  alt="WordPress development workspace illustrating SEO services for Brighton & Hove and UK businesses"
                   aspectClass="aspect-[16/10]"
                   fallbackTitle="Brighton WordPress & SEO Workspace"
+                  loading="eager"
+                  fetchPriority="high"
                 />
                 <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-[#031D30] px-5 py-3.5 text-xs text-white/80">
                   <span className="font-semibold text-white">
@@ -542,12 +542,12 @@ export default function HomePage({ onNavigate }: HomePageProps) {
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
               <h2 className="font-heading text-3xl font-extrabold tracking-tight text-[#052A44] sm:text-4xl">
-                My Recent WordPress &amp; SEO Projects
+                Representative WordPress &amp; SEO Project Blueprints
               </h2>
               <p className="mt-3 text-base leading-relaxed text-[#052A44]/80">
-                Explore six representative web design, WordPress development,
-                and technical SEO builds showcasing the exact structure, speed
-                standards, and conversion layouts applied to every engagement.
+                These six illustrative scopes show possible web design, WordPress
+                development, and technical SEO approaches. They are blueprints,
+                not claimed client case studies.
               </p>
             </div>
 
@@ -736,12 +736,12 @@ export default function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* 8. Certifications & Technical Standards */}
-      <section id="certifications" className="bg-white py-16 sm:py-20">
+      {/* 8. Technical Expertise & Working Standards */}
+      <section id="technical-standards" className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <h2 className="font-heading text-3xl font-extrabold tracking-tight text-[#052A44] sm:text-4xl">
-              Technical Standards &amp; Certifications
+              Technical Expertise &amp; Working Standards
             </h2>
             <p className="mt-3 text-base text-[#052A44]/80">
               Every WordPress build and SEO programme is delivered against modern
@@ -749,7 +749,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
             </p>
           </div>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {CERTIFICATIONS.map((cert) => (
+            {TECHNICAL_STANDARDS.map((cert) => (
               <div key={cert.id} className={`rounded-xl p-6 ${heroMixedCard}`}>
                 <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#052A44] text-[#17C3C9]">
                   <Award className="h-5 w-5" aria-hidden="true" />
@@ -764,49 +764,6 @@ export default function HomePage({ onNavigate }: HomePageProps) {
                   {cert.detail}
                 </p>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 9. Testimonials (Editable Verified Client Feedback Slots) */}
-      <section id="testimonials" className="bg-[#C8E8F3]/45 py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <h2 className="font-heading text-3xl font-extrabold tracking-tight text-[#052A44] sm:text-4xl">
-              Client Feedback &amp; Testimonials
-            </h2>
-            <p className="mt-3 text-base text-[#052A44]/80">
-              Real client testimonials are added strictly with permission. The
-              cards below are ready-to-edit slots you can update with verified
-              quotes inside your site data file.
-            </p>
-          </div>
-
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {TESTIMONIALS.map((review) => (
-              <article
-                key={review.id}
-                className={`flex flex-col justify-between rounded-xl p-7 ${heroMixedCard}`}
-              >
-                <div>
-                  <Quote className="h-6 w-6 text-[#0D9FA8]" aria-hidden="true" />
-                  <p className="mt-4 text-[15px] leading-relaxed text-[#052A44]/85">
-                    “{review.quote}”
-                  </p>
-                </div>
-                <div className="mt-6 border-t border-[#052A44]/12 pt-4">
-                  <p className="font-heading text-sm font-bold text-[#052A44]">
-                    {review.author}
-                  </p>
-                  <p className="mt-0.5 text-xs text-[#052A44]/70">
-                    {review.role} &middot; {review.location}
-                  </p>
-                  <p className="mt-1 text-xs font-semibold text-[#0D9FA8]">
-                    {review.serviceTag}
-                  </p>
-                </div>
-              </article>
             ))}
           </div>
         </div>

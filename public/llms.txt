@@ -1,6 +1,6 @@
 # Jahed Arven
 
-> Jahed Arven is an independent WordPress Developer and Technical SEO Consultant serving Brighton & Hove, East & West Sussex, and UK businesses remotely. Jahed Arven has worked as an SEO specialist since 2022 and as a WordPress developer since 2023, completing 150+ client projects.
+> Jahed Arven is an independent WordPress Developer and Technical SEO Consultant serving Brighton & Hove, East & West Sussex, and UK businesses remotely. Jahed Arven has worked as an SEO specialist since 2022 and as a WordPress developer since 2023.
 
 All site copy for Jahed Arven is written in UK English and focuses on crawlability, Core Web Vitals, clean information architecture, and direct enquiry conversion—with a specialist focus on Plumbing, Heating, and Gas Safe engineering businesses.
 
@@ -14,11 +14,14 @@ All site copy for Jahed Arven is written in UK English and focuses on crawlabili
 ## Core Pages
 
 - [Home](https://jahedarven.vercel.app/): WordPress development and technical SEO overview, trust highlights, recent projects, and free SEO audit CTA.
-- [About](https://jahedarven.vercel.app/about): Career background (SEO since 2022, web development since 2023, 150+ client projects), working standards, and technical stack.
+- [About](https://jahedarven.vercel.app/about): Career background, working standards, and technical stack.
 - [Portfolio](https://jahedarven.vercel.app/portfolio): Six representative web design, WordPress build, local SEO, and Core Web Vitals project blueprints.
 - [Blog](https://jahedarven.vercel.app/blog): Practical UK guides on mobile usability, technical SEO, redesign safety, and compliant local visibility.
 - [Free SEO Audit](https://jahedarven.vercel.app/free-seo-audit): Request a manual, no-obligation review of WordPress performance, technical SEO, and local search visibility.
 - [Contact](https://jahedarven.vercel.app/contact): Direct project enquiries and remote consultation booking.
+- [Privacy Policy](https://jahedarven.vercel.app/privacy-policy)
+- [Cookie Policy](https://jahedarven.vercel.app/cookie-policy)
+- [Terms and Conditions](https://jahedarven.vercel.app/terms-and-conditions)
 
 ## Services
 

@@ -8,6 +8,7 @@ import {
   Search,
   ShieldCheck,
 } from 'lucide-react';
+import { SITE_IMAGES } from '../config/site';
 
 interface SmartImageProps {
   src: string;
@@ -16,7 +17,18 @@ interface SmartImageProps {
   aspectClass?: string;
   objectPosition?: string;
   fallbackTitle?: string;
+  loading?: 'eager' | 'lazy';
+  fetchPriority?: 'high' | 'low' | 'auto';
 }
+
+const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> = {
+  [SITE_IMAGES.heroWorkspace]: { width: 1376, height: 768 },
+  [SITE_IMAGES.aboutPortrait]: { width: 864, height: 1157 },
+  [SITE_IMAGES.projectPlumbing]: { width: 1200, height: 896 },
+  [SITE_IMAGES.projectHeating]: { width: 1200, height: 896 },
+  [SITE_IMAGES.projectBusiness]: { width: 1200, height: 896 },
+  [SITE_IMAGES.projectTechnicalSeo]: { width: 1200, height: 896 },
+};
 
 export function SmartImage({
   src,
@@ -25,8 +37,12 @@ export function SmartImage({
   aspectClass = 'aspect-[4/3]',
   objectPosition = 'object-center',
   fallbackTitle = 'Jahed Arven',
+  loading = 'lazy',
+  fetchPriority,
 }: SmartImageProps) {
   const [failed, setFailed] = useState(false);
+  const dimensions = IMAGE_DIMENSIONS[src];
+  const responsiveBase = src.replace(/\.(?:jpe?g)$/i, '');
 
   return (
     <div
@@ -35,8 +51,17 @@ export function SmartImage({
       {!failed ? (
         <img
           src={src}
+          srcSet={
+            dimensions
+              ? `${responsiveBase}-640.webp 640w, ${responsiveBase}-full.webp ${dimensions.width}w`
+              : undefined
+          }
+          sizes={dimensions ? '(max-width: 768px) 100vw, 50vw' : undefined}
           alt={alt}
-          loading="lazy"
+          width={dimensions?.width}
+          height={dimensions?.height}
+          loading={loading}
+          fetchPriority={fetchPriority}
           referrerPolicy="no-referrer"
           onError={() => setFailed(true)}
           className={`h-full w-full object-cover ${objectPosition} transition-transform duration-500 ease-out group-hover:scale-[1.03]`}

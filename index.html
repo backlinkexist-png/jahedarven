@@ -1,35 +1,49 @@
 <!doctype html>
 <html lang="en-GB" class="scroll-smooth">
   <head>
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T55SGCTJ"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
-      function gtag() { window.dataLayer.push(arguments); }
-      gtag('js', new Date());
+      window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+      window.analyticsAllowed = false;
+      window.enableGoogleTags = function () {
+        if (window.googleTagsLoaded) return;
+        window.googleTagsLoaded = true;
+        window.analyticsAllowed = true;
+        window.gtag('consent', 'default', {
+          analytics_storage: 'granted',
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+        });
+        window.gtag('js', new Date());
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-T55SGCTJ';
+        document.head.appendChild(script);
+      };
+      window.revokeGoogleConsent = function () {
+        window.analyticsAllowed = false;
+        window.gtag('consent', 'update', {
+          analytics_storage: 'denied',
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+        });
+      };
+      try {
+        if (window.localStorage.getItem('jahedarven-analytics-consent') === 'accepted') {
+          window.enableGoogleTags();
+        }
+      } catch (error) {
+        window.analyticsAllowed = false;
+      }
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>WordPress Developer Brighton | Jahed Arven Web &amp; SEO</title>
-    <meta
-      name="description"
-      content="Independent WordPress developer in Brighton building fast websites with technical SEO for UK businesses and trades. Request your free SEO audit today."
-    />
-    <meta name="robots" content="index, follow" />
     <meta name="google-site-verification" content="Xf81MYAc_I5hh4xVaElxEyiWEx2Ta7XzvNsg5RZy314" />
-    <meta property="og:title" content="WordPress Developer Brighton | Jahed Arven Web &amp; SEO" />
-    <meta
-      property="og:description"
-      content="Independent WordPress developer in Brighton building fast websites with technical SEO for UK businesses and trades. Request your free SEO audit today."
-    />
-    <meta property="og:type" content="website" />
+    <!-- ROUTE_META -->
     <meta property="og:locale" content="en_GB" />
     <meta property="og:site_name" content="Jahed Arven" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="WordPress Developer Brighton | Jahed Arven Web &amp; SEO" />
-    <meta
-      name="twitter:description"
-      content="Independent WordPress developer in Brighton building fast websites with technical SEO for UK businesses and trades. Request your free SEO audit today."
-    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -37,16 +51,6 @@
       rel="stylesheet"
     />
   </head>
-  <!-- Google Analytics 4 -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-877MXD42JC"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { window.dataLayer.push(arguments); }
-    window.gtag = gtag;
-    gtag('js', new Date());
-    // React route changes send page_view events from src/App.tsx.
-    gtag('config', 'G-877MXD42JC', { send_page_view: false });
-  </script>
   <body class="bg-white text-[#052A44] antialiased selection:bg-[#17C3C9]/30 selection:text-[#052A44]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>

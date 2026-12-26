@@ -1,12 +1,18 @@
 declare global {
   interface Window {
     gtag?: (...args: unknown[]) => void;
+    analyticsAllowed?: boolean;
+    enableGoogleTags?: () => void;
+    revokeGoogleConsent?: () => void;
   }
 }
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Header from './components/Header';
 import Footer from './components/Footer';
+import CookieConsent from './components/CookieConsent';
+import PolicyPage from './components/PolicyPages';
+import type { PolicyKind } from './components/PolicyPages';
 import ScrollToTop from './components/ScrollToTop';
 import HomePage from './components/HomePage';
 import LeadFormPage from './components/LeadFormPage';
@@ -14,6 +20,7 @@ import {
   AboutPage,
   BlogDetailPage,
   BlogIndexPage,
+  IndustryIndexPage,
   IndustryDetailPage,
   IndustryHubPage,
   LocationPage,
@@ -38,11 +45,56 @@ import {
 
 function normalizePath(rawPath: string): string {
   if (!rawPath || rawPath === '/') return '/';
-  const cleaned = rawPath.replace(/\/+$/, '');
-  return ALL_VALID_ROUTES.has(cleaned) ? cleaned : '/';
+  const cleaned = rawPath.replace(/\/+$/, '') || '/';
+  return cleaned === '/portfolio/case-studies' ? '/portfolio' : cleaned;
 }
 
-function getSeoMetaForPath(path: string): PageSeoMeta {
+function toIsoDate(dateLabel: string): string | undefined {
+  const match = dateLabel.match(/^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/);
+  if (!match) return undefined;
+  const months = [
+    'january', 'february', 'march', 'april', 'may', 'june',
+    'july', 'august', 'september', 'october', 'november', 'december',
+  ];
+  const month = months.indexOf(match[2].toLowerCase());
+  if (month < 0) return undefined;
+  return `${match[3]}-${String(month + 1).padStart(2, '0')}-${match[1].padStart(2, '0')}`;
+}
+
+const POLICY_META: Record<string, PageSeoMeta> = {
+  '/privacy-policy': {
+    title: 'Privacy Policy | Jahed Arven',
+    description: 'How this website handles enquiry details and optional analytics.',
+    canonicalPath: '/privacy-policy',
+    breadcrumbs: [
+      { name: 'Home', href: '/' },
+      { name: 'Privacy Policy', href: '/privacy-policy' },
+    ],
+    pageType: 'WebPage',
+  },
+  '/cookie-policy': {
+    title: 'Cookie Policy | Jahed Arven',
+    description: 'How optional analytics and saved cookie preferences work on this website.',
+    canonicalPath: '/cookie-policy',
+    breadcrumbs: [
+      { name: 'Home', href: '/' },
+      { name: 'Cookie Policy', href: '/cookie-policy' },
+    ],
+    pageType: 'WebPage',
+  },
+  '/terms-and-conditions': {
+    title: 'Terms and Conditions | Jahed Arven',
+    description: 'Terms for using this website and information about separate service agreements.',
+    canonicalPath: '/terms-and-conditions',
+    breadcrumbs: [
+      { name: 'Home', href: '/' },
+      { name: 'Terms and Conditions', href: '/terms-and-conditions' },
+    ],
+    pageType: 'WebPage',
+  },
+};
+
+export function getSeoMetaForPath(path: string): PageSeoMeta | null {
   if (path === '/') return HOME_SEO_META;
 
   if (path === '/about') {
@@ -88,6 +140,20 @@ function getSeoMetaForPath(path: string): PageSeoMeta {
       serviceName: serviceMatch.title,
       serviceDescription: serviceMatch.summary,
       faqs: serviceMatch.faqs,
+    };
+  }
+
+  if (path === '/industry') {
+    return {
+      title: 'Industries Served | WordPress & SEO | Jahed Arven',
+      description:
+        'Explore WordPress development and SEO guidance for plumbing, heating, and other UK service businesses.',
+      canonicalPath: '/industry',
+      breadcrumbs: [
+        { name: 'Home', href: '/' },
+        { name: 'Industries', href: '/industry' },
+      ],
+      pageType: 'CollectionPage',
     };
   }
 
@@ -151,7 +217,7 @@ function getSeoMetaForPath(path: string): PageSeoMeta {
     };
   }
 
-  if (path === '/portfolio' || path === '/portfolio/case-studies') {
+  if (path === '/portfolio') {
     return {
       title: 'WordPress & SEO Project Blueprints | Jahed Arven',
       description:
@@ -207,7 +273,7 @@ function getSeoMetaForPath(path: string): PageSeoMeta {
       ],
       pageType: 'Article',
       articleHeadline: blogMatch.title,
-      articleDate: '2026-03-14',
+      articleDate: toIsoDate(blogMatch.date),
     };
   }
 
@@ -239,12 +305,44 @@ function getSeoMetaForPath(path: string): PageSeoMeta {
     };
   }
 
-  return HOME_SEO_META;
+  if (POLICY_META[path]) return POLICY_META[path];
+
+  return null;
 }
 
-export default function App() {
+interface AppProps {
+  initialPath?: string;
+}
+
+function NotFoundPage({ onNavigate }: { onNavigate: (href: string) => void }) {
+  return (
+    <section className="mx-auto max-w-3xl px-4 py-20 text-center sm:px-6">
+      <p className="text-sm font-semibold text-[#0D9FA8]">404</p>
+      <h1 className="mt-3 font-heading text-3xl font-extrabold text-[#052A44] sm:text-4xl">
+        Page not found
+      </h1>
+      <p className="mt-4 text-base leading-relaxed text-[#052A44]/75">
+        This address does not match a page on the site.
+      </p>
+      <a
+        href="/"
+        onClick={(event) => {
+          event.preventDefault();
+          onNavigate('/');
+        }}
+        className="mt-7 inline-flex min-h-[44px] items-center rounded-lg bg-[#052A44] px-5 py-3 text-sm font-semibold text-white hover:bg-[#16405E]"
+      >
+        Return to home
+      </a>
+    </section>
+  );
+}
+
+export default function App({ initialPath }: AppProps = {}) {
   const [currentPath, setCurrentPath] = useState<string>(() =>
-    normalizePath(typeof window !== 'undefined' ? window.location.pathname : '/')
+    normalizePath(
+      initialPath ?? (typeof window !== 'undefined' ? window.location.pathname : '/')
+    )
   );
 
   useEffect(() => {
@@ -256,18 +354,30 @@ export default function App() {
   }, []);
 
   const seoMeta = useMemo(() => getSeoMetaForPath(currentPath), [currentPath]);
+  const hasMountedRoute = useRef(false);
 
   useEffect(() => {
+    if (!seoMeta) {
+      document.title = `Page not found | ${BRAND.name}`;
+      const robots = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
+      if (robots) robots.content = 'noindex, nofollow';
+      document.querySelector('link[rel="canonical"]')?.remove();
+      document.querySelector('meta[property="og:url"]')?.remove();
+      document.getElementById('jahed-arven-jsonld')?.remove();
+      return;
+    }
+
     document.title = seoMeta.title;
 
     // Track client-side route changes in GA4 without sending duplicate initial page views.
-    if (window.gtag) {
+    if (window.gtag && window.analyticsAllowed && hasMountedRoute.current) {
       window.gtag('event', 'page_view', {
         page_title: seoMeta.title,
         page_location: window.location.href,
         page_path: currentPath,
       });
     }
+    hasMountedRoute.current = true;
 
     const setMetaTag = (selector: string, attr: 'name' | 'property', key: string, content: string) => {
       let el = document.querySelector<HTMLMetaElement>(selector);
@@ -284,9 +394,17 @@ export default function App() {
     setMetaTag('meta[property="og:description"]', 'property', 'og:description', seoMeta.description);
     setMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', seoMeta.title);
     setMetaTag('meta[name="twitter:description"]', 'name', 'twitter:description', seoMeta.description);
+    setMetaTag('meta[name="robots"]', 'name', 'robots', 'index, follow');
 
-    const origin = window.location.origin;
-    const canonicalUrl = `${origin}${seoMeta.canonicalPath === '/' ? '' : seoMeta.canonicalPath}`;
+    const canonicalUrl = `${BRAND.siteUrl}${seoMeta.canonicalPath === '/' ? '' : seoMeta.canonicalPath}`;
+    setMetaTag('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
+    setMetaTag(
+      'meta[property="og:type"]',
+      'property',
+      'og:type',
+      seoMeta.pageType === 'Article' ? 'article' : 'website'
+    );
+    setMetaTag('meta[property="og:image:alt"]', 'property', 'og:image:alt', seoMeta.title);
     let canonicalLink = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonicalLink) {
       canonicalLink = document.createElement('link');
@@ -315,6 +433,35 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
+  const trackLeadClick = (event: React.MouseEvent<HTMLDivElement>) => {
+    if (!window.gtag || !window.analyticsAllowed || !(event.target instanceof Element)) return;
+    const link = event.target.closest<HTMLAnchorElement>('a[href]');
+    if (!link) return;
+
+    const href = link.getAttribute('href') ?? '';
+    let eventName = '';
+    if (href.startsWith('mailto:')) {
+      eventName = 'email_click';
+    } else {
+      try {
+        const url = new URL(href, BRAND.siteUrl);
+        if (url.hostname === 'wa.me' || url.hostname.endsWith('.whatsapp.com')) {
+          eventName = 'whatsapp_click';
+        } else if (url.pathname === '/contact' || url.pathname === '/free-seo-audit') {
+          eventName = 'cta_click';
+        }
+      } catch {
+        return;
+      }
+    }
+
+    if (eventName) {
+      window.gtag('event', eventName, {
+        link_text: link.textContent?.replace(/\s+/g, ' ').trim().slice(0, 80) ?? '',
+      });
+    }
+  };
+
   const renderPage = () => {
     if (currentPath === '/') {
       return <HomePage onNavigate={handleNavigate} />;
@@ -329,7 +476,10 @@ export default function App() {
     if (service) {
       return <ServiceDetailPage service={service} onNavigate={handleNavigate} />;
     }
-    if (currentPath === '/industry' || currentPath === '/industry/plumbing-heating') {
+    if (currentPath === '/industry') {
+      return <IndustryIndexPage onNavigate={handleNavigate} />;
+    }
+    if (currentPath === '/industry/plumbing-heating') {
       return <IndustryHubPage onNavigate={handleNavigate} />;
     }
     const industry = INDUSTRIES_DATA.find((i) => i.href === currentPath);
@@ -345,7 +495,7 @@ export default function App() {
     if (currentPath === '/locations/sussex') {
       return <LocationPage area="sussex" onNavigate={handleNavigate} />;
     }
-    if (currentPath === '/portfolio' || currentPath === '/portfolio/case-studies') {
+    if (currentPath === '/portfolio') {
       return <PortfolioPage onNavigate={handleNavigate} />;
     }
     const project = PROJECT_BLUEPRINTS.find((p) => p.href === currentPath);
@@ -365,11 +515,23 @@ export default function App() {
     if (currentPath === '/contact') {
       return <LeadFormPage mode="contact" onNavigate={handleNavigate} />;
     }
-    return <HomePage onNavigate={handleNavigate} />;
+    if (currentPath === '/privacy-policy') {
+      return <PolicyPage kind="privacy" onNavigate={handleNavigate} />;
+    }
+    if (currentPath === '/cookie-policy') {
+      return <PolicyPage kind="cookies" onNavigate={handleNavigate} />;
+    }
+    if (currentPath === '/terms-and-conditions') {
+      return <PolicyPage kind="terms" onNavigate={handleNavigate} />;
+    }
+    return <NotFoundPage onNavigate={handleNavigate} />;
   };
 
   return (
-    <div className="flex min-h-screen flex-col overflow-x-clip bg-white text-[#052A44]">
+    <div
+      className="flex min-h-screen flex-col overflow-x-clip bg-white text-[#052A44]"
+      onClick={trackLeadClick}
+    >
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[#17C3C9] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#052A44]"
@@ -381,6 +543,7 @@ export default function App() {
         {renderPage()}
       </main>
       <Footer onNavigate={handleNavigate} />
+      <CookieConsent />
       <ScrollToTop />
     </div>
   );
