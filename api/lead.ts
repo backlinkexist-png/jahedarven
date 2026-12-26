@@ -1,5 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { BRAND } from '../src/data/siteData';
+
+const LEAD_RECIPIENT = 'jaheddetails@gmail.com';
 
 interface LeadRequest extends IncomingMessage {
   body?: unknown;
@@ -128,7 +129,7 @@ export default async function handler(request: LeadRequest, response: LeadRespon
       },
       body: JSON.stringify({
         from,
-        to: [BRAND.email],
+        to: [LEAD_RECIPIENT],
         reply_to: email,
         subject,
         text,
