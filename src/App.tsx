@@ -13,6 +13,7 @@ import Footer from './components/Footer';
 import CookieConsent from './components/CookieConsent';
 import PolicyPage from './components/PolicyPages';
 import type { PolicyKind } from './components/PolicyPages';
+import { SITE_IMAGES } from './config/site';
 import ScrollToTop from './components/ScrollToTop';
 import HomePage from './components/HomePage';
 import LeadFormPage from './components/LeadFormPage';
@@ -47,6 +48,11 @@ function normalizePath(rawPath: string): string {
   if (!rawPath || rawPath === '/') return '/';
   const cleaned = rawPath.replace(/\/+$/, '') || '/';
   return cleaned === '/portfolio/case-studies' ? '/portfolio' : cleaned;
+}
+
+function absoluteSiteImage(image?: string): string | undefined {
+  if (!image) return undefined;
+  return image.startsWith('http') ? image : new URL(image, BRAND.siteUrl).href;
 }
 
 function toIsoDate(dateLabel: string): string | undefined {
@@ -103,6 +109,8 @@ export function getSeoMetaForPath(path: string): PageSeoMeta | null {
       description:
         'Meet Jahed Arven, an independent WordPress developer and technical SEO consultant serving Brighton & Hove, Sussex, and UK businesses.',
       canonicalPath: '/about',
+      ogImage: SITE_IMAGES.aboutPortrait,
+      ogImageAlt: 'Portrait of Jahed Arven',
       breadcrumbs: [
         { name: 'Home', href: '/' },
         { name: 'About', href: '/about' },
@@ -131,6 +139,8 @@ export function getSeoMetaForPath(path: string): PageSeoMeta | null {
       title: serviceMatch.metaTitle,
       description: serviceMatch.metaDescription,
       canonicalPath: serviceMatch.href,
+      ogImage: absoluteSiteImage(serviceMatch.image),
+      ogImageAlt: serviceMatch.imageAlt,
       breadcrumbs: [
         { name: 'Home', href: '/' },
         { name: 'Services', href: '/services' },
@@ -149,6 +159,8 @@ export function getSeoMetaForPath(path: string): PageSeoMeta | null {
       description:
         'Explore WordPress development and SEO guidance for plumbing, heating, and other UK service businesses.',
       canonicalPath: '/industry',
+      ogImage: SITE_IMAGES.projectPlumbing,
+      ogImageAlt: 'Illustrative plumbing and heating website design',
       breadcrumbs: [
         { name: 'Home', href: '/' },
         { name: 'Industries', href: '/industry' },
@@ -163,6 +175,8 @@ export function getSeoMetaForPath(path: string): PageSeoMeta | null {
       description:
         'Specialist WordPress web design and local SEO for plumbers, heating engineers, and Gas Safe firms in Brighton, Sussex, and across the UK.',
       canonicalPath: '/industry/plumbing-heating',
+      ogImage: SITE_IMAGES.projectPlumbing,
+      ogImageAlt: 'Illustrative plumbing and heating website design',
       breadcrumbs: [
         { name: 'Home', href: '/' },
         { name: 'Plumbing & Heating', href: '/industry/plumbing-heating' },
@@ -178,6 +192,8 @@ export function getSeoMetaForPath(path: string): PageSeoMeta | null {
       title: industryMatch.metaTitle,
       description: industryMatch.metaDescription,
       canonicalPath: industryMatch.href,
+      ogImage: absoluteSiteImage(industryMatch.image),
+      ogImageAlt: industryMatch.imageAlt,
       breadcrumbs: [
         { name: 'Home', href: '/' },
         { name: 'Plumbing & Heating', href: '/industry/plumbing-heating' },
@@ -201,6 +217,8 @@ export function getSeoMetaForPath(path: string): PageSeoMeta | null {
       title: `WordPress Developer ${label} | Jahed Arven`,
       description: `Independent WordPress development and technical SEO services for businesses in ${label} and remotely across the United Kingdom.`,
       canonicalPath: path,
+      ogImage: SITE_IMAGES.heroWorkspace,
+      ogImageAlt: 'WordPress and analytics workspace with a coastal view',
       breadcrumbs:
         path === '/locations'
           ? [
@@ -223,6 +241,8 @@ export function getSeoMetaForPath(path: string): PageSeoMeta | null {
       description:
         'Review representative WordPress site architectures, technical SEO audit frameworks, and redesign scopes built for UK businesses.',
       canonicalPath: path,
+      ogImage: absoluteSiteImage(PROJECT_BLUEPRINTS[0]?.image),
+      ogImageAlt: PROJECT_BLUEPRINTS[0]?.imageAlt,
       breadcrumbs: [
         { name: 'Home', href: '/' },
         { name: 'Portfolio', href: '/portfolio' },
@@ -237,6 +257,8 @@ export function getSeoMetaForPath(path: string): PageSeoMeta | null {
       title: `${projectMatch.title} | Jahed Arven`,
       description: projectMatch.summary,
       canonicalPath: projectMatch.href,
+      ogImage: absoluteSiteImage(projectMatch.image),
+      ogImageAlt: projectMatch.imageAlt,
       breadcrumbs: [
         { name: 'Home', href: '/' },
         { name: 'Portfolio', href: '/portfolio' },
@@ -252,6 +274,8 @@ export function getSeoMetaForPath(path: string): PageSeoMeta | null {
       description:
         'Practical UK guides on WordPress performance, technical SEO, plumbing websites, and compliant local search visibility.',
       canonicalPath: '/blog',
+      ogImage: absoluteSiteImage(BLOG_POSTS[0]?.image),
+      ogImageAlt: BLOG_POSTS[0]?.imageAlt,
       breadcrumbs: [
         { name: 'Home', href: '/' },
         { name: 'Blog', href: '/blog' },
@@ -266,6 +290,8 @@ export function getSeoMetaForPath(path: string): PageSeoMeta | null {
       title: `${blogMatch.title} | Jahed Arven`,
       description: blogMatch.summary,
       canonicalPath: blogMatch.href,
+      ogImage: absoluteSiteImage(blogMatch.image),
+      ogImageAlt: blogMatch.imageAlt,
       breadcrumbs: [
         { name: 'Home', href: '/' },
         { name: 'Blog', href: '/blog' },
@@ -283,6 +309,8 @@ export function getSeoMetaForPath(path: string): PageSeoMeta | null {
       description:
         'Request a free manual review of your WordPress speed, crawlability, and local SEO gaps across Brighton & Hove, Sussex, and the UK.',
       canonicalPath: '/free-seo-audit',
+      ogImage: SITE_IMAGES.projectTechnicalSeo,
+      ogImageAlt: 'Technical SEO and Core Web Vitals audit workspace',
       breadcrumbs: [
         { name: 'Home', href: '/' },
         { name: 'Free SEO Audit', href: '/free-seo-audit' },
@@ -297,6 +325,8 @@ export function getSeoMetaForPath(path: string): PageSeoMeta | null {
       description:
         'Get in touch with Jahed Arven to discuss custom WordPress development, redesign, speed optimisation, or technical SEO for your UK business.',
       canonicalPath: '/contact',
+      ogImage: SITE_IMAGES.heroWorkspace,
+      ogImageAlt: 'WordPress and analytics workspace with a coastal view',
       breadcrumbs: [
         { name: 'Home', href: '/' },
         { name: 'Contact', href: '/contact' },
@@ -392,8 +422,26 @@ export default function App({ initialPath }: AppProps = {}) {
     setMetaTag('meta[name="description"]', 'name', 'description', seoMeta.description);
     setMetaTag('meta[property="og:title"]', 'property', 'og:title', seoMeta.title);
     setMetaTag('meta[property="og:description"]', 'property', 'og:description', seoMeta.description);
+    setMetaTag(
+      'meta[property="og:image"]',
+      'property',
+      'og:image',
+      absoluteSiteImage(seoMeta.ogImage) ?? `${BRAND.siteUrl}/og-jahed-arven.jpg`
+    );
+    setMetaTag(
+      'meta[property="og:image:alt"]',
+      'property',
+      'og:image:alt',
+      seoMeta.ogImageAlt ?? 'WordPress and analytics workspace with a coastal view'
+    );
     setMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', seoMeta.title);
     setMetaTag('meta[name="twitter:description"]', 'name', 'twitter:description', seoMeta.description);
+    setMetaTag(
+      'meta[name="twitter:image"]',
+      'name',
+      'twitter:image',
+      absoluteSiteImage(seoMeta.ogImage) ?? `${BRAND.siteUrl}/og-jahed-arven.jpg`
+    );
     setMetaTag('meta[name="robots"]', 'name', 'robots', 'index, follow');
 
     const canonicalUrl = `${BRAND.siteUrl}${seoMeta.canonicalPath === '/' ? '' : seoMeta.canonicalPath}`;

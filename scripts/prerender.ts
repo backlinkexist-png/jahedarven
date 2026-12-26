@@ -10,8 +10,8 @@ import { buildJsonLdGraph, type PageSeoMeta } from '../src/lib/seo';
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDirectory = path.join(projectRoot, 'dist');
 const indexFile = path.join(distDirectory, 'index.html');
-const heroImage = `${BRAND.siteUrl}/og-jahed-arven.jpg`;
-const heroImageAlt = 'WordPress and analytics workspace with a coastal view';
+const defaultOgImage = `${BRAND.siteUrl}/og-jahed-arven.jpg`;
+const defaultOgImageAlt = 'WordPress and analytics workspace with a coastal view';
 
 function escapeHtml(value: string): string {
   return value
@@ -34,6 +34,8 @@ function pageHead(meta: PageSeoMeta | null): string {
 
   const canonicalUrl = `${BRAND.siteUrl}${meta.canonicalPath === '/' ? '' : meta.canonicalPath}`;
   const article = meta.pageType === 'Article';
+  const ogImage = meta.ogImage ? new URL(meta.ogImage, BRAND.siteUrl).href : defaultOgImage;
+  const ogImageAlt = meta.ogImageAlt ?? defaultOgImageAlt;
   const jsonLd = JSON.stringify(buildJsonLdGraph(meta)).replace(/</g, '\\u003c');
 
   tags.push(
@@ -42,14 +44,16 @@ function pageHead(meta: PageSeoMeta | null): string {
     `<meta property="og:title" content="${escapeHtml(title)}" />`,
     `<meta property="og:description" content="${escapeHtml(description)}" />`,
     `<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`,
-    `<meta property="og:image" content="${escapeHtml(heroImage)}" />`,
-    `<meta property="og:image:alt" content="${escapeHtml(heroImageAlt)}" />`,
-    '<meta property="og:image:width" content="1200" />',
-    '<meta property="og:image:height" content="630" />',
+    `<meta property="og:image" content="${escapeHtml(ogImage)}" />`,
+    `<meta property="og:image:alt" content="${escapeHtml(ogImageAlt)}" />`,
+    ...(ogImage === defaultOgImage ? [
+      '<meta property="og:image:width" content="1200" />',
+      '<meta property="og:image:height" content="630" />',
+    ] : []),
     '<meta name="twitter:card" content="summary_large_image" />',
     `<meta name="twitter:title" content="${escapeHtml(title)}" />`,
     `<meta name="twitter:description" content="${escapeHtml(description)}" />`,
-    `<meta name="twitter:image" content="${escapeHtml(heroImage)}" />`,
+    `<meta name="twitter:image" content="${escapeHtml(ogImage)}" />`,
     `<script id="jahed-arven-jsonld" type="application/ld+json">${jsonLd}</script>`
   );
 

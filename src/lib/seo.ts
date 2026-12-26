@@ -9,6 +9,8 @@ export interface PageSeoMeta {
   title: string;
   description: string;
   canonicalPath: string;
+  ogImage?: string;
+  ogImageAlt?: string;
   breadcrumbs: BreadcrumbItem[];
   pageType?: 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage' | 'Article';
   serviceName?: string;
@@ -135,6 +137,8 @@ export const HOME_SEO_META: PageSeoMeta = {
   description:
     'Independent WordPress developer serving Brighton & Hove and UK businesses with fast websites and technical SEO. Request a free SEO audit.',
   canonicalPath: '/',
+  ogImage: '/og-jahed-arven.jpg',
+  ogImageAlt: 'WordPress and analytics workspace with a coastal view',
   breadcrumbs: [{ name: 'Home', href: '/' }],
   pageType: 'WebPage',
   faqs: HOME_FAQS,
